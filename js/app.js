@@ -96,11 +96,10 @@ lightbox.addEventListener("click", (event) => {
   if (event.target === lightbox) lightbox.close();
 });
 
-// CAMBIO 0.7: controles manuales y puntos navegables para el carrusel de muestras del salón.
+// CAMBIO 0.12: controles manuales y puntos navegables para las fotografías de Casa del Sol.
 const salonSlides = [...document.querySelectorAll(".salon-slide")];
 const salonDots = [...document.querySelectorAll(".carousel-dot")];
 const salonStatus = document.querySelector("#salon-carousel-status");
-const salonColors = ["azul", "verde", "rosa"];
 let activeSalonSlide = 0;
 
 function showSalonSlide(index) {
@@ -112,7 +111,7 @@ function showSalonSlide(index) {
     salonDots[slideIndex].classList.toggle("is-active", active);
     salonDots[slideIndex].setAttribute("aria-pressed", String(active));
   });
-  salonStatus.textContent = `Muestra ${salonColors[activeSalonSlide]} · ${activeSalonSlide + 1} de ${salonSlides.length}`;
+  salonStatus.textContent = `Foto del salón · ${activeSalonSlide + 1} de ${salonSlides.length}`;
 }
 
 document.querySelector("#salon-prev").addEventListener("click", () => showSalonSlide(activeSalonSlide - 1));

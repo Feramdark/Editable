@@ -31,6 +31,7 @@
     <p class="version-tag">FERNANDO &amp; SANDRA · 27 FEBRERO 2027</p>
   </div>
 
+  <!-- CAMBIO 0.8: las flores dejan los marcos y pasan al fondo fijo para acompañar todo el recorrido. -->
   <main class="invitation" id="invitation" aria-hidden="true" inert>
     <header class="site-header">
       <a class="brand" href="#inicio" aria-label="Fernando y Sandra, inicio">F <span>♡</span> S</a>
@@ -95,23 +96,23 @@
           <p class="eyebrow">Celaya, Guanajuato</p>
           <h3>Salón Casa del Sol</h3>
           <p id="venue-address">C. Cedro 108, Las Arboledas,<br>Celaya, Gto.</p>
-          <!-- CAMBIO 0.7: carrusel temporal del salón con tres fondos sólidos, sin fotografías. -->
-          <div class="salon-carousel" id="salon-carousel" role="region" aria-label="Carrusel de referencias de color para el salón">
+          <!-- CAMBIO 0.12: se integran las tres fotografías reales de Casa del Sol al carrusel. -->
+          <div class="salon-carousel" id="salon-carousel" role="region" aria-label="Fotografías del salón Casa del Sol">
             <div class="salon-carousel-viewport">
-              <div class="salon-slide salon-slide-blue is-active" role="img" aria-label="Muestra temporal azul" aria-hidden="false"><span>Vista del salón por agregar</span></div>
-              <div class="salon-slide salon-slide-green" role="img" aria-label="Muestra temporal verde" aria-hidden="true"><span>Vista del salón por agregar</span></div>
-              <div class="salon-slide salon-slide-pink" role="img" aria-label="Muestra temporal rosa" aria-hidden="true"><span>Vista del salón por agregar</span></div>
+              <div class="salon-slide is-active" role="img" aria-label="Montaje nocturno con mesas decoradas en Casa del Sol" aria-hidden="false"><img src="src/img/salon-montaje-nocturno.png" alt=""></div>
+              <div class="salon-slide" role="img" aria-label="Salón Casa del Sol preparado para un evento de día" aria-hidden="true"><img src="src/img/salon-montaje-diurno.png" alt=""></div>
+              <div class="salon-slide" role="img" aria-label="Collage de montajes y espacios de Casa del Sol" aria-hidden="true"><img src="src/img/salon-casa-del-sol.png" alt=""></div>
             </div>
             <div class="salon-carousel-controls">
-              <button class="carousel-arrow" id="salon-prev" type="button" aria-label="Color anterior">‹</button>
-              <div class="salon-carousel-dots" aria-label="Seleccionar color">
-                <button class="carousel-dot is-active" type="button" data-salon-slide="0" aria-label="Mostrar azul" aria-pressed="true"></button>
-                <button class="carousel-dot" type="button" data-salon-slide="1" aria-label="Mostrar verde" aria-pressed="false"></button>
-                <button class="carousel-dot" type="button" data-salon-slide="2" aria-label="Mostrar rosa" aria-pressed="false"></button>
+              <button class="carousel-arrow" id="salon-prev" type="button" aria-label="Fotografía anterior">‹</button>
+              <div class="salon-carousel-dots" aria-label="Seleccionar fotografía">
+                <button class="carousel-dot is-active" type="button" data-salon-slide="0" aria-label="Mostrar montaje nocturno" aria-pressed="true"></button>
+                <button class="carousel-dot" type="button" data-salon-slide="1" aria-label="Mostrar montaje de día" aria-pressed="false"></button>
+                <button class="carousel-dot" type="button" data-salon-slide="2" aria-label="Mostrar collage de Casa del Sol" aria-pressed="false"></button>
               </div>
-              <button class="carousel-arrow" id="salon-next" type="button" aria-label="Color siguiente">›</button>
+              <button class="carousel-arrow" id="salon-next" type="button" aria-label="Fotografía siguiente">›</button>
             </div>
-            <p class="salon-carousel-status" id="salon-carousel-status" aria-live="polite">Muestra azul · 1 de 3</p>
+            <p class="salon-carousel-status" id="salon-carousel-status" aria-live="polite">Foto del salón · 1 de 3</p>
           </div>
           <div class="venue-actions">
             <a class="button button-navy" href="https://www.google.com/maps/search/?api=1&query=Sal%C3%B3n+Casa+del+Sol%2C+C.+Cedro+108%2C+Las+Arboledas%2C+Celaya%2C+Gto." target="_blank" rel="noopener noreferrer">Cómo llegar <span aria-hidden="true">↗</span></a>
@@ -121,7 +122,7 @@
       </div>
     </section>
 
-    <!-- CAMBIO 0.7: flores transparentes en esquinas opuestas del marco de la foto de propuesta. -->
+    <!-- CAMBIO 0.8: marco despejado para que la fotografía quede completamente visible. -->
     <section class="proposal-section" aria-labelledby="proposal-title">
       <div class="proposal-photo-wrap">
         <figure class="photo-frame ring-photo-frame">
@@ -129,8 +130,6 @@
           <button class="photo-open" type="button" data-photo="assets/foto-anillo.jpg" aria-label="Ampliar foto de la propuesta">
             <img src="assets/foto-anillo.jpg" alt="Fernando y Sandra después de la propuesta" loading="lazy">
           </button>
-          <img class="corner-flower corner-flower-top" src="assets/flores.png" alt="" aria-hidden="true" loading="lazy">
-          <img class="corner-flower corner-flower-bottom" src="assets/flores.png" alt="" aria-hidden="true" loading="lazy">
           <span class="photo-caption">El inicio de nuestro para siempre</span>
         </figure>
       </div>
@@ -143,24 +142,18 @@
       </div>
     </section>
 
-    <!-- CAMBIO 0.7: se incorpora la imagen de nuestra_familia proporcionada en GAMA. -->
+    <!-- CAMBIO 0.10: la imagen familiar queda dentro del repositorio en src/img. -->
     <section class="family-section" id="familia" aria-labelledby="family-title">
-       <div class="petition-floral" aria-hidden="true">
-        <img src="assets/flores.png" alt="" loading="lazy">
-      </div>
       <div class="section-kicker"><span>03</span><span>Nuestra familia</span></div>
       <h2 id="family-title">También celebramos con <em>nuestra familia.</em></h2>
       <figure class="family-art-frame">
-        <img src="../../GAMA/nuestra_familia.png" alt="Fernando y Sandra acompañados por sus dos gatos y dos perros" loading="lazy">
+        <img src="src/img/nuestra_familia.png" alt="Fernando y Sandra acompañados por sus dos gatos y dos perros" loading="lazy">
       </figure>
       <p>Cuatro patitas también forman parte de nuestra historia.</p>
     </section>
 
     <!-- CAMBIO 0.6: contenido de la petición de la invitación local; no se copia su ilustración. -->
     <section class="petition-section" id="peticion">
-      <div class="petition-floral" aria-hidden="true">
-        <img src="assets/flores.png" alt="" loading="lazy">
-      </div>
       <div class="section-kicker"><span>04</span><span>Nuestra petición</span></div>
       <p class="eyebrow">Una petición especial</p>
       <h2>Hemos compartido la vida,<br><em>las ollas y los sartenes.</em></h2>
@@ -186,7 +179,6 @@
     <section class="rsvp-section" id="confirmar">
       <div class="rsvp-card">
         <div class="section-kicker"><span>05</span><span>Tu respuesta</span></div>
-        <img class="rsvp-flower" src="assets/flores.png" alt="" aria-hidden="true" loading="lazy">
         <p class="eyebrow">Nos haría mucha ilusión</p>
         <h2>¿Nos acompañas?</h2>
         <p class="rsvp-intro">Confirma tu asistencia para que podamos preparar cada detalle.</p>
@@ -206,7 +198,7 @@
           <button class="button button-navy submit-button" type="submit">Enviar confirmación <span aria-hidden="true">↗</span></button>
           <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
         </form>
-        <p class="demo-note"><span>●</span> Maqueta v0.7: esta respuesta no se envía ni se guarda.</p>
+        <p class="demo-note"><span>●</span> Maqueta v0.11: esta respuesta no se envía ni se guarda.</p>
       </div>
     </section>
 
