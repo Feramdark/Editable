@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf6">
+  <meta name="description" content="Fernando y Sandra celebran su boda civil. Acompáñanos en Celaya, Guanajuato.">
+  <title>Fernando &amp; Sandra · Boda civil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <!-- CAMBIO 0.7: sobre azul #82BEFC y sello de cera liso, sin iniciales. -->
+  <div class="opening" id="opening">
+    <img class="opening-flower opening-flower-left" src="assets/flores.png" alt="" aria-hidden="true">
+    <img class="opening-flower opening-flower-right" src="assets/flores.png" alt="" aria-hidden="true">
+    <div class="envelope-wrap">
+      <p class="eyebrow cover-subtitle">Una invitación para ti</p>
+      <button class="envelope" id="open-invitation" type="button" aria-label="Abrir invitación de Fernando y Sandra">
+        <span class="envelope-paper"><span class="paper-monogram">F <i>♡</i> S</span></span>
+        <span class="envelope-back"></span>
+        <span class="envelope-flap"></span>
+        <span class="envelope-front"></span>
+        <span class="wax-seal" aria-hidden="true"></span>
+      </button>
+      <p class="open-hint cover-open-hint">Toca para abrir</p>
+    </div>
+    <p class="version-tag">FERNANDO &amp; SANDRA · 27 FEBRERO 2027</p>
+  </div>
+
+  <main class="invitation" id="invitation" aria-hidden="true" inert>
+    <header class="site-header">
+      <a class="brand" href="#inicio" aria-label="Fernando y Sandra, inicio">F <span>♡</span> S</a>
+      <nav aria-label="Navegación principal">
+        <a href="#informacion">Información</a>
+        <a href="#familia">Nuestra familia</a>
+        <a href="#confirmar">Confirmar</a>
+      </nav>
+      <a class="header-rsvp" href="#confirmar">RSVP <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <!-- CAMBIO 0.7: mejora el contraste de los subtítulos indicados sin alterar los demás textos. -->
+    <section class="hero" id="inicio">
+      <div class="hero-wash" aria-hidden="true"></div>
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow hero-invite-subtitle">Con mucha alegría te invitamos a celebrar</p>
+          <h1>Fernando <span>&amp;</span><br>Sandra</h1>
+          <div class="gold-divider"><span>♡</span></div>
+          <p class="hero-event">Boda civil</p>
+          <p class="hero-subtitle">El comienzo de una nueva aventura juntos.</p>
+          <a class="button button-navy" href="#informacion">Ver los detalles <span aria-hidden="true">↓</span></a>
+        </div>
+        <!-- CAMBIO 0.7: flores transparentes en esquinas opuestas del marco de la fotografía. -->
+        <figure class="photo-frame hero-photo-frame">
+          <span class="frame-underlay" aria-hidden="true"></span>
+          <img class="hero-photo" src="assets/foto-horizontal.jpg" alt="Fernando y Sandra juntos en la playa" fetchpriority="high">
+          <span class="photo-caption">Fernando &amp; Sandra</span>
+        </figure>
+      </div>
+      <span class="hero-side-note">27 · 02 · 2027 &nbsp; / &nbsp; CELAYA, GUANAJUATO</span>
+      <span class="scroll-cue" aria-hidden="true">Desliza <span>↓</span></span>
+    </section>
+
+    <!-- CAMBIO 0.6: fecha, horario, sede y ubicación tomados de GAMA/Tipografia.png. -->
+    <section class="section information-section" id="informacion">
+      <div class="section-kicker"><span>01</span><span>La información</span></div>
+      <div class="information-heading">
+        <p class="eyebrow">Reserva la fecha</p>
+        <h2>Sábado <strong>27</strong><br>de febrero de 2027</h2>
+        <p>Nos encantará compartir este día contigo.</p>
+      </div>
+      <div class="countdown-card" aria-label="Cuenta regresiva para la boda">
+        <p class="eyebrow">Falta poquito</p>
+        <div class="countdown" id="countdown">
+          <div><strong data-unit="days">—</strong><span>días</span></div>
+          <div><strong data-unit="hours">—</strong><span>horas</span></div>
+          <div><strong data-unit="minutes">—</strong><span>min</span></div>
+          <div><strong data-unit="seconds">—</strong><span>seg</span></div>
+        </div>
+        <button class="text-button" id="calendar-button" type="button">Agregar al calendario <span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="event-details">
+        <article class="detail-card">
+          <span class="detail-icon" aria-hidden="true">◷</span>
+          <p class="eyebrow">Horario</p>
+          <h3>4:00 p. m. — 12:00 a. m.</h3>
+          <p>La ceremonia civil se realizará durante el evento.</p>
+        </article>
+        <article class="detail-card venue-card">
+          <span class="detail-icon" aria-hidden="true">⌖</span>
+          <p class="eyebrow">Celaya, Guanajuato</p>
+          <h3>Salón Casa del Sol</h3>
+          <p id="venue-address">C. Cedro 108, Las Arboledas,<br>Celaya, Gto.</p>
+          <!-- CAMBIO 0.7: carrusel temporal del salón con tres fondos sólidos, sin fotografías. -->
+          <div class="salon-carousel" id="salon-carousel" role="region" aria-label="Carrusel de referencias de color para el salón">
+            <div class="salon-carousel-viewport">
+              <div class="salon-slide salon-slide-blue is-active" role="img" aria-label="Muestra temporal azul" aria-hidden="false"><span>Vista del salón por agregar</span></div>
+              <div class="salon-slide salon-slide-green" role="img" aria-label="Muestra temporal verde" aria-hidden="true"><span>Vista del salón por agregar</span></div>
+              <div class="salon-slide salon-slide-pink" role="img" aria-label="Muestra temporal rosa" aria-hidden="true"><span>Vista del salón por agregar</span></div>
+            </div>
+            <div class="salon-carousel-controls">
+              <button class="carousel-arrow" id="salon-prev" type="button" aria-label="Color anterior">‹</button>
+              <div class="salon-carousel-dots" aria-label="Seleccionar color">
+                <button class="carousel-dot is-active" type="button" data-salon-slide="0" aria-label="Mostrar azul" aria-pressed="true"></button>
+                <button class="carousel-dot" type="button" data-salon-slide="1" aria-label="Mostrar verde" aria-pressed="false"></button>
+                <button class="carousel-dot" type="button" data-salon-slide="2" aria-label="Mostrar rosa" aria-pressed="false"></button>
+              </div>
+              <button class="carousel-arrow" id="salon-next" type="button" aria-label="Color siguiente">›</button>
+            </div>
+            <p class="salon-carousel-status" id="salon-carousel-status" aria-live="polite">Muestra azul · 1 de 3</p>
+          </div>
+          <div class="venue-actions">
+            <a class="button button-navy" href="https://www.google.com/maps/search/?api=1&query=Sal%C3%B3n+Casa+del+Sol%2C+C.+Cedro+108%2C+Las+Arboledas%2C+Celaya%2C+Gto." target="_blank" rel="noopener noreferrer">Cómo llegar <span aria-hidden="true">↗</span></a>
+            <button class="text-button" id="copy-address" type="button">Copiar dirección</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CAMBIO 0.7: flores transparentes en esquinas opuestas del marco de la foto de propuesta. -->
+    <section class="proposal-section" aria-labelledby="proposal-title">
+      <div class="proposal-photo-wrap">
+        <figure class="photo-frame ring-photo-frame">
+          <span class="frame-underlay" aria-hidden="true"></span>
+          <button class="photo-open" type="button" data-photo="assets/foto-anillo.jpg" aria-label="Ampliar foto de la propuesta">
+            <img src="assets/foto-anillo.jpg" alt="Fernando y Sandra después de la propuesta" loading="lazy">
+          </button>
+          <img class="corner-flower corner-flower-top" src="assets/flores.png" alt="" aria-hidden="true" loading="lazy">
+          <img class="corner-flower corner-flower-bottom" src="assets/flores.png" alt="" aria-hidden="true" loading="lazy">
+          <span class="photo-caption">El inicio de nuestro para siempre</span>
+        </figure>
+      </div>
+      <div class="proposal-copy">
+        <div class="section-kicker"><span>02</span><span>Un momento inolvidable</span></div>
+        <p class="eyebrow">Nuestra historia</p>
+        <h2 id="proposal-title">Y así empezó<br><em>nuestro para siempre.</em></h2>
+        <p>Entre viajes, risas y muchos momentos compartidos, llegó la pregunta que cambió nuestra historia. Hoy queremos celebrar el siguiente capítulo junto a ti.</p>
+        <button class="text-button photo-open-inline" type="button" data-photo="assets/foto-anillo.jpg">Ver la foto de la propuesta <span aria-hidden="true">↗</span></button>
+      </div>
+    </section>
+
+    <!-- CAMBIO 0.7: se incorpora la imagen de nuestra_familia proporcionada en GAMA. -->
+    <section class="family-section" id="familia" aria-labelledby="family-title">
+       <div class="petition-floral" aria-hidden="true">
+        <img src="assets/flores.png" alt="" loading="lazy">
+      </div>
+      <div class="section-kicker"><span>03</span><span>Nuestra familia</span></div>
+      <h2 id="family-title">También celebramos con <em>nuestra familia.</em></h2>
+      <figure class="family-art-frame">
+        <img src="../../GAMA/nuestra_familia.png" alt="Fernando y Sandra acompañados por sus dos gatos y dos perros" loading="lazy">
+      </figure>
+      <p>Cuatro patitas también forman parte de nuestra historia.</p>
+    </section>
+
+    <!-- CAMBIO 0.6: contenido de la petición de la invitación local; no se copia su ilustración. -->
+    <section class="petition-section" id="peticion">
+      <div class="petition-floral" aria-hidden="true">
+        <img src="assets/flores.png" alt="" loading="lazy">
+      </div>
+      <div class="section-kicker"><span>04</span><span>Nuestra petición</span></div>
+      <p class="eyebrow">Una petición especial</p>
+      <h2>Hemos compartido la vida,<br><em>las ollas y los sartenes.</em></h2>
+      <p class="petition-copy">Como ya tenemos lo necesario para nuestro hogar, en lugar de una mesa de regalos nos encantaría recibir un poco de sol para nuestra luna de miel.</p>
+      <div class="paw-divider" aria-hidden="true"><span>♡</span><span>♡</span><span>♡</span></div>
+      <p class="petition-copy">El mejor regalo que podemos recibir es que estés con nosotros en este día tan especial. Si deseas acompañarnos con un detalle, una aportación para nuestra luna de miel será perfecta para comenzar juntos esta nueva aventura.</p>
+      <p class="petition-signature">Con cariño, F &amp; S</p>
+    </section>
+
+    <!-- CAMBIO 0.6: pase de muestra con los campos adultos/mesa de la referencia; se señalan como editables. -->
+    <section class="pass-section">
+      <div class="pass-card">
+        <div class="pass-flower pass-flower-left" aria-hidden="true">✿</div>
+        <div class="pass-flower pass-flower-right" aria-hidden="true">✿</div>
+        <p class="eyebrow">Pase personal</p>
+        <h2>Tu lugar en<br><em>nuestra celebración</em></h2>
+        <div class="pass-fields"><span>Adultos <b>Por asignar</b></span><span>Mesa <b>Por asignar</b></span></div>
+        <p class="pass-note">Los lugares se definirán al personalizar cada invitación.</p>
+      </div>
+    </section>
+
+    <!-- CAMBIO 0.6: confirmación de asistencia adaptada a los campos de la invitación. -->
+    <section class="rsvp-section" id="confirmar">
+      <div class="rsvp-card">
+        <div class="section-kicker"><span>05</span><span>Tu respuesta</span></div>
+        <img class="rsvp-flower" src="assets/flores.png" alt="" aria-hidden="true" loading="lazy">
+        <p class="eyebrow">Nos haría mucha ilusión</p>
+        <h2>¿Nos acompañas?</h2>
+        <p class="rsvp-intro">Confirma tu asistencia para que podamos preparar cada detalle.</p>
+        <form id="rsvp-form" novalidate>
+          <label for="guest-name">Tu nombre completo</label>
+          <input id="guest-name" name="name" autocomplete="name" placeholder="Escribe tu nombre" required>
+          <label for="attendance">¿Podrás acompañarnos?</label>
+          <select id="attendance" name="attendance" required>
+            <option value="" selected disabled>Elige una respuesta</option>
+            <option value="yes">Sí, ahí estaré</option>
+            <option value="no">No podré asistir</option>
+          </select>
+          <div id="guest-count-fields" class="guest-count-fields" hidden>
+            <div><label for="adults">Adultos que asistirán</label><input id="adults" name="adults" type="number" min="1" max="10" value="1"></div>
+          </div>
+          <p class="form-hint">El número de asistentes deberá coincidir con el pase recibido.</p>
+          <button class="button button-navy submit-button" type="submit">Enviar confirmación <span aria-hidden="true">↗</span></button>
+          <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+        </form>
+        <p class="demo-note"><span>●</span> Maqueta v0.7: esta respuesta no se envía ni se guarda.</p>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p class="footer-monogram">F <span>♡</span> S</p>
+      <p>Gracias por ser parte de nuestra historia.</p>
+      <span>Fernando &amp; Sandra · 27.02.2027</span>
+    </footer>
+  </main>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Fotografía ampliada">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Cerrar fotografía">×</button>
+    <img id="lightbox-image" src="" alt="Fotografía ampliada de Fernando y Sandra">
+  </dialog>
+</body>
+</html>
