@@ -10,3 +10,4 @@
 - **0.13:** «Boda civil» queda centrado bajo el corazón del separador dorado.
 - **0.14:** todas las secciones comparten el fondo crema transparente de la petición.
 - **0.15:** se actualiza el mensaje de la petición para solicitar una muestra de cariño con un sobre.
+- **0.16:** el formulario envía las confirmaciones a Google Apps Script y muestra el resultado del registro.

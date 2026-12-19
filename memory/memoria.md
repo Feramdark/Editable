@@ -23,6 +23,7 @@ FECHA:20261214 - VERSION 0.13: se centra «Boda civil» respecto al corazón del
 FECHA:20261214 - VERSION 0.14: se aplica el fondo crema transparente de la petición a todas las secciones y se extiende la sección de información al ancho de la pantalla, conservando sus márgenes interiores. ARCHIVOS: `css/styles.css`, `README.md`, `memory/memoria.md`.
 
 FECHA:20261214 - VERSION 0.15: se reemplazan los dos párrafos de la petición por el mensaje proporcionado sobre el hogar y el sobre. ARCHIVOS: `index.html`, `README.md`, `memory/memoria.md`.
+FECHA:20261218 - VERSION 0.16: se conecta el formulario de confirmación con la aplicación web de Google Apps Script; se envían nombre, asistencia y adultos y se informa del resultado recibido. ARCHIVOS: `index.html`, `js/app.js`, `README.md`, `memory/memoria.md`.
 
 ## Datos y decisiones de diseño
 
@@ -33,10 +34,10 @@ FECHA:20261214 - VERSION 0.15: se reemplazan los dos párrafos de la petición p
 - Las fotos de la maqueta se copiaron desde `GAMA/foto horizontal.jpg` y `GAMA/FOTO_ANILLO.jpg`, tal como pidió el usuario.
 - La petición se transcribió de `GAMA/peticion.jpeg`; no se reutilizó su ilustración.
 - La imagen familiar original se tomó de `GAMA/nuestra_familia.png`; desde la versión 0.10 se incluye en `src/img/nuestra_familia.png` para que la ruta funcione dentro del repositorio.
-- El carrusel de Casa del Sol es manual y temporal: solo presenta bloques sólidos azul, verde y rosa para sustituir por fotos del salón después.
+- El carrusel manual de Casa del Sol presenta las tres fotografías incluidas en `src/img`.
 
 ## Pendiente para una versión publicable
 
 - Confirmar cupos por invitación, número de mesa, fecha límite de RSVP y cualquier ajuste al mensaje.
 - Optimizar el peso de las fotografías para móvil.
-- Conectar el RSVP a un backend y una hoja privada; validar nombre y cupo del pase en servidor.
+- Verificar el envío de una confirmación de prueba desde la página publicada y validar el cupo del pase en el servidor.
