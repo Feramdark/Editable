@@ -184,7 +184,7 @@
         <p class="rsvp-intro">Confirma tu asistencia para que podamos preparar cada detalle.</p>
         <form id="rsvp-form" novalidate>
           <label for="guest-name">Tu nombre completo</label>
-          <input id="guest-name" name="name" autocomplete="name" placeholder="Escribe tu nombre" required>
+          <input id="guest-name" name="name" autocomplete="name" placeholder="Escribe tu nombre" maxlength="100" required>
           <label for="attendance">¿Podrás acompañarnos?</label>
           <select id="attendance" name="attendance" required>
             <option value="" selected disabled>Elige una respuesta</option>
@@ -198,7 +198,8 @@
           <button class="button button-navy submit-button" type="submit">Enviar confirmación <span aria-hidden="true">↗</span></button>
           <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
         </form>
-        <p class="demo-note"><span>●</span> Maqueta v0.11: esta respuesta no se envía ni se guarda.</p>
+        <!-- CAMBIO 0.16: la confirmación se envía a la hoja privada mediante Apps Script. -->
+        <p class="demo-note"><span>●</span> Tu respuesta se enviará a los anfitriones.</p>
       </div>
     </section>
 
