@@ -10,6 +10,7 @@
   --gold-pale: #e9c66d;
   --leaf: #5b7444;
   --paper: #fffaf6;
+  --section-background: rgba(255,250,246,.72);
   --paper-shadow: #f4eee8;
   --ink: #17377f;
   --ink-soft: #44577e;
@@ -65,6 +66,8 @@ body::after { right: -80px; bottom: 8%; top: auto; transform: rotate(180deg); }
 
 .invitation { opacity: 0; transition: opacity .85s ease; }
 .invitation.is-visible { opacity: 1; }
+/* CAMBIO 0.14: todas las secciones comparten el fondo transparente de la petición. */
+#invitation > section { background: var(--section-background); }
 .site-header { position: sticky; z-index: 10; top: 0; display: flex; height: 78px; align-items: center; justify-content: space-between; padding: 0 clamp(22px,7vw,100px); border-bottom: 1px solid rgba(212,154,8,.22); background: rgba(255,250,246,.94); backdrop-filter: blur(14px); }
 .brand,.footer-monogram { font-family: var(--script); font-size: 2rem; text-decoration: none; }
 .brand span,.footer-monogram span { color: var(--gold); font-family: var(--serif); font-size: .75em; }
@@ -76,7 +79,7 @@ body::after { right: -80px; bottom: 8%; top: auto; transform: rotate(180deg); }
 .header-rsvp span { color: var(--gold); }
 
 /* CAMBIO 0.6: tipografía Great Vibes en nombres y Cormorant Garamond en lectura y datos. */
-.hero { position: relative; min-height: min(780px,calc(100svh - 78px)); overflow: hidden; padding: 72px 7vw 94px; background: linear-gradient(140deg,rgba(255,253,249,.72) 5%,rgba(255,249,243,.72) 57%,rgba(251,240,237,.72)); }
+.hero { position: relative; min-height: min(780px,calc(100svh - 78px)); overflow: hidden; padding: 72px 7vw 94px; }
 .hero::before { position: absolute; top: -22%; left: -15%; width: 52vw; aspect-ratio: 1; border: 1px solid rgba(212,154,8,.25); border-radius: 50%; content: ""; }
 .hero::after { position: absolute; right: -12%; bottom: -37%; width: 52vw; aspect-ratio: 1; border: 1px solid rgba(76,145,223,.17); border-radius: 50%; content: ""; }
 .hero-wash { position: absolute; inset: 0; opacity: .38; background: radial-gradient(ellipse at 18% 17%,rgba(233,152,165,.48),transparent 23%),radial-gradient(ellipse at 78% 80%,rgba(169,213,243,.57),transparent 30%); }
@@ -89,7 +92,8 @@ body::after { right: -80px; bottom: 8%; top: auto; transform: rotate(180deg); }
 .hero-copy h1 span { color: var(--gold); font-family: var(--serif); font-size: .53em; font-style: italic; }
 .gold-divider { display: flex; width: min(350px,95%); align-items: center; gap: 12px; margin: 25px 0 8px; color: var(--gold); font-size: 1.3rem; }
 .gold-divider::before,.gold-divider::after { flex: 1; height: 1px; background: var(--gold); content: ""; }
-.hero-event { margin: 9px 0 0; color: var(--navy); font-family: var(--serif); font-size: clamp(1.7rem,3vw,2.6rem); font-style: italic; }
+/* CAMBIO 0.13: centra Boda civil bajo el corazón usando el ancho del separador. */
+.hero-event { width: min(350px,95%); margin: 9px 0 0; color: var(--navy); font-family: var(--serif); font-size: clamp(1.7rem,3vw,2.6rem); font-style: italic; text-align: center; }
 .hero-subtitle { max-width: 320px; margin: 12px 0 22px; color: var(--ink-soft); font-size: 1.07rem; line-height: 1.5; }
 .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 17px; padding: 0 22px; border: 1px solid transparent; border-radius: 2px; font-family: var(--serif); font-size: 1rem; font-weight: 600; letter-spacing: .04em; text-decoration: none; transition: transform .2s ease,background .2s ease; cursor: pointer; }
 .button:hover { transform: translateY(-2px); }
@@ -112,6 +116,7 @@ body::after { right: -80px; bottom: 8%; top: auto; transform: rotate(180deg); }
 .section-kicker { display: flex; align-items: center; gap: 12px; margin-bottom: 35px; color: var(--muted); font-size: .86rem; letter-spacing: .18em; text-transform: uppercase; }
 .section-kicker span:first-child { color: var(--gold); }
 .section-kicker::after { width: 48px; height: 1px; background: var(--gold-pale); content: ""; }
+.section.information-section { width: 100%; padding-inline: max(7vw,calc((100vw - 1030px)/2)); }
 .information-section { display: grid; grid-template-columns: 1fr .8fr; align-items: end; gap: 0 10%; }
 .information-section > .section-kicker { grid-column: 1/-1; }
 .information-heading h2 { margin: 0; font-family: var(--serif); font-size: clamp(2.8rem,6vw,5rem); font-weight: 400; line-height: .98; }
@@ -145,7 +150,7 @@ body::after { right: -80px; bottom: 8%; top: auto; transform: rotate(180deg); }
 .salon-carousel-status { margin: 4px 0 0; color: var(--muted); font-size: .9rem; text-align: center; }
 
 /* CAMBIO 0.6: sección de propuesta con foto en marco floral, sin copiar la composición de la referencia. */
-.proposal-section { position: relative; display: grid; min-height: 620px; grid-template-columns: 1fr .9fr; align-items: center; gap: 9%; overflow: hidden; padding: 90px max(7vw,calc((100vw - 1030px)/2)); background: linear-gradient(125deg,rgba(245,240,233,.72) 0%,rgba(255,250,246,.72) 56%,rgba(249,238,235,.72) 100%); }
+.proposal-section { position: relative; display: grid; min-height: 620px; grid-template-columns: 1fr .9fr; align-items: center; gap: 9%; overflow: hidden; padding: 90px max(7vw,calc((100vw - 1030px)/2)); }
 .proposal-photo-wrap { position: relative; width: min(450px,100%); margin: 0 auto; }
 .ring-photo-frame { width: 100%; transform: rotate(-1deg); }
 .ring-photo-frame .photo-open > img { width: 100%; height: clamp(360px,42vw,500px); object-fit: cover; object-position: center 45%; }
@@ -158,7 +163,7 @@ body::after { right: -80px; bottom: 8%; top: auto; transform: rotate(180deg); }
 .photo-open-inline { margin-top: 10px; }
 
 /* CAMBIO 0.6: texto fiel a la petición; el adorno floral usa el archivo de GAMA/FLORES.png. */
-.petition-section { position: relative; overflow: hidden; padding: 118px max(8vw,calc((100vw - 930px)/2)) 105px; background: rgba(255,250,246,.72); text-align: center; }
+.petition-section { position: relative; overflow: hidden; padding: 118px max(8vw,calc((100vw - 930px)/2)) 105px; text-align: center; }
 .petition-section > * { position: relative; z-index: 1; }
 .petition-section .section-kicker { justify-content: center; }
 .petition-section h2 { font-size: clamp(2.4rem,5vw,4.2rem); }
@@ -168,7 +173,7 @@ body::after { right: -80px; bottom: 8%; top: auto; transform: rotate(180deg); }
 .paw-divider span:nth-child(3) { color: var(--blue); }
 .petition-signature { margin: 35px 0 0; color: var(--navy); font-family: var(--script); font-size: 2.3rem; }
 /* CAMBIO 0.7: incorpora la imagen familiar como franja enmarcada; el recorte conserva título y familia. */
-.family-section { padding: 94px 7vw 88px; background: linear-gradient(145deg,rgba(255,250,246,.72),rgba(245,240,233,.72)); text-align: center; }
+.family-section { padding: 94px 7vw 88px; text-align: center; }
 .family-section .section-kicker { justify-content: center; }
 .family-section h2 { margin: 0 auto; color: var(--navy); font-family: var(--serif); font-size: clamp(2.2rem,4.5vw,3.7rem); font-weight: 400; }
 .family-section h2 em { color: var(--gold); font-weight: 400; }
@@ -178,7 +183,7 @@ body::after { right: -80px; bottom: 8%; top: auto; transform: rotate(180deg); }
 .family-section > p { margin: 12px 0 0; color: var(--ink-soft); font-size: 1.16rem; font-style: italic; }
 
 /* CAMBIO 0.6: recuadro de lugares por invitado, inspirado en “Adultos / Mesa” de la muestra. */
-.pass-section { display: grid; place-items: center; padding: 20px 7vw 112px; background: rgba(255,250,246,.65); }
+.pass-section { display: grid; place-items: center; padding: 20px 7vw 112px; }
 .pass-card { position: relative; width: min(760px,100%); overflow: hidden; padding: 53px 30px 45px; border: 1px solid var(--gold); background: linear-gradient(145deg,#fffefa,#fff3ef); text-align: center; }
 .pass-card::before { position: absolute; inset: 8px; border: 1px solid rgba(212,154,8,.43); content: ""; pointer-events: none; }
 .pass-card h2 { position: relative; z-index: 1; margin: 0; font-family: var(--serif); font-size: clamp(2.3rem,5vw,3.8rem); font-weight: 400; }
@@ -190,7 +195,7 @@ body::after { right: -80px; bottom: 8%; top: auto; transform: rotate(180deg); }
 .pass-note { position: relative; z-index: 1; margin: 17px 0 0; color: var(--muted); font-size: .95rem; }
 
 /* CAMBIO 0.6: RSVP conserva el cupo de adultos y queda como prototipo local. */
-.rsvp-section { position: relative; display: grid; min-height: 735px; place-items: center; overflow: hidden; padding: 85px 7vw; background: rgba(232,240,248,.72); }
+.rsvp-section { position: relative; display: grid; min-height: 735px; place-items: center; overflow: hidden; padding: 85px 7vw; }
 .rsvp-section::before,.rsvp-section::after { position: absolute; width: 420px; aspect-ratio: 1; border: 1px solid rgba(212,154,8,.37); border-radius: 50%; content: ""; }
 .rsvp-section::before { top: -220px; left: -100px; }.rsvp-section::after { right: -140px; bottom: -250px; border-color: rgba(23,55,127,.2); }
 .rsvp-card { position: relative; width: min(620px,100%); padding: 48px clamp(25px,7vw,72px) 38px; background: var(--paper); box-shadow: 0 22px 70px rgba(28,45,79,.13); }

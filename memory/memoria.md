@@ -18,6 +18,11 @@ FECHA:20261214 - VERSION 0.11: se adapta el marco de la ilustración familiar pa
 
 FECHA:20261214 - VERSION 0.12: se integran las tres fotos proporcionadas de Casa del Sol en el carrusel; los controles e indicadores se actualizan para anunciar fotografías y el encuadre conserva completas las imágenes verticales. ARCHIVOS: `index.html`, `css/styles.css`, `js/app.js`, `src/img/salon-montaje-nocturno.png`, `src/img/salon-montaje-diurno.png`, `src/img/salon-casa-del-sol.png`, `README.md`, `memory/memoria.md`.
 
+FECHA:20261214 - VERSION 0.13: se centra «Boda civil» respecto al corazón del separador dorado en escritorio y móvil. ARCHIVOS: `css/styles.css`, `README.md`, `memory/memoria.md`.
+
+FECHA:20261214 - VERSION 0.14: se aplica el fondo crema transparente de la petición a todas las secciones y se extiende la sección de información al ancho de la pantalla, conservando sus márgenes interiores. ARCHIVOS: `css/styles.css`, `README.md`, `memory/memoria.md`.
+
+FECHA:20261214 - VERSION 0.15: se reemplazan los dos párrafos de la petición por el mensaje proporcionado sobre el hogar y el sobre. ARCHIVOS: `index.html`, `README.md`, `memory/memoria.md`.
 FECHA:20261218 - VERSION 0.16: se conecta el formulario de confirmación con la aplicación web de Google Apps Script; se envían nombre, asistencia y adultos y se informa del resultado recibido. ARCHIVOS: `index.html`, `js/app.js`, `README.md`, `memory/memoria.md`.
 
 ## Datos y decisiones de diseño
