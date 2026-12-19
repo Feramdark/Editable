@@ -120,7 +120,8 @@ salonDots.forEach((dot) => {
   dot.addEventListener("click", () => showSalonSlide(Number(dot.dataset.salonSlide)));
 });
 
-// CAMBIO 0.7: RSVP demostrativo; no envía ni almacena datos.
+// CAMBIO 0.16: envío de confirmaciones a la aplicación web de Apps Script.
+const urlConfirmaciones = "https://script.google.com/macros/s/AKfycbxIk7QXWETQnWj0n9ihNvLA7WsVPTDDnz9HYoUzuZwPmtEE5ntTp-Z-z4qbVbPd3ixqEw/exec";
 const asistencia = document.querySelector("#attendance");
 const cupoAdultos = document.querySelector("#guest-count-fields");
 asistencia.addEventListener("change", () => {
@@ -129,13 +130,36 @@ asistencia.addEventListener("change", () => {
   document.querySelector("#adults").required = confirma;
 });
 
-document.querySelector("#rsvp-form").addEventListener("submit", (event) => {
+document.querySelector("#rsvp-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   const formulario = event.currentTarget;
   const respuesta = document.querySelector("#form-feedback");
   if (!formulario.reportValidity()) return;
   const nombre = document.querySelector("#guest-name").value.trim();
-  respuesta.textContent = asistencia.value === "yes"
-    ? `¡Gracias, ${nombre}! Aquí aparecerá la confirmación cuando conectemos el formulario.`
-    : `Gracias por avisarnos, ${nombre}. Esta respuesta aún no se ha enviado.`;
+  if (!nombre) return;
+  const confirma = asistencia.value === "yes";
+  const boton = formulario.querySelector('[type="submit"]');
+  const datos = new URLSearchParams({
+    nombre,
+    asistencia: confirma ? "si" : "no",
+    adultos: confirma ? document.querySelector("#adults").value : "0"
+  });
+
+  boton.disabled = true;
+  respuesta.textContent = "Enviando confirmación…";
+  try {
+    const resultado = await fetch(urlConfirmaciones, { method: "POST", body: datos });
+    const confirmacion = await resultado.json();
+    if (!resultado.ok || confirmacion.ok !== true) throw new Error("Confirmación rechazada");
+    respuesta.textContent = confirma
+      ? `¡Gracias, ${nombre}! Tu asistencia quedó registrada.`
+      : `Gracias por avisarnos, ${nombre}. Tu respuesta quedó registrada.`;
+    formulario.reset();
+    cupoAdultos.hidden = true;
+    document.querySelector("#adults").required = false;
+  } catch {
+    respuesta.textContent = "No pudimos verificar el registro. Consulta antes de volver a enviarlo para evitar duplicados.";
+  } finally {
+    boton.disabled = false;
+  }
 });

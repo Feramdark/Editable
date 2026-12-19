@@ -18,6 +18,8 @@ FECHA:20261214 - VERSION 0.11: se adapta el marco de la ilustración familiar pa
 
 FECHA:20261214 - VERSION 0.12: se integran las tres fotos proporcionadas de Casa del Sol en el carrusel; los controles e indicadores se actualizan para anunciar fotografías y el encuadre conserva completas las imágenes verticales. ARCHIVOS: `index.html`, `css/styles.css`, `js/app.js`, `src/img/salon-montaje-nocturno.png`, `src/img/salon-montaje-diurno.png`, `src/img/salon-casa-del-sol.png`, `README.md`, `memory/memoria.md`.
 
+FECHA:20261218 - VERSION 0.16: se conecta el formulario de confirmación con la aplicación web de Google Apps Script; se envían nombre, asistencia y adultos y se informa del resultado recibido. ARCHIVOS: `index.html`, `js/app.js`, `README.md`, `memory/memoria.md`.
+
 ## Datos y decisiones de diseño
 
 - Los nombres, fecha, sede, horario y dirección se transcribieron de `GAMA/Tipografia.png` y `GAMA/invitacion_datos.jpeg`.
@@ -27,10 +29,10 @@ FECHA:20261214 - VERSION 0.12: se integran las tres fotos proporcionadas de Casa
 - Las fotos de la maqueta se copiaron desde `GAMA/foto horizontal.jpg` y `GAMA/FOTO_ANILLO.jpg`, tal como pidió el usuario.
 - La petición se transcribió de `GAMA/peticion.jpeg`; no se reutilizó su ilustración.
 - La imagen familiar original se tomó de `GAMA/nuestra_familia.png`; desde la versión 0.10 se incluye en `src/img/nuestra_familia.png` para que la ruta funcione dentro del repositorio.
-- El carrusel de Casa del Sol es manual y temporal: solo presenta bloques sólidos azul, verde y rosa para sustituir por fotos del salón después.
+- El carrusel manual de Casa del Sol presenta las tres fotografías incluidas en `src/img`.
 
 ## Pendiente para una versión publicable
 
 - Confirmar cupos por invitación, número de mesa, fecha límite de RSVP y cualquier ajuste al mensaje.
 - Optimizar el peso de las fotografías para móvil.
-- Conectar el RSVP a un backend y una hoja privada; validar nombre y cupo del pase en servidor.
+- Verificar el envío de una confirmación de prueba desde la página publicada y validar el cupo del pase en el servidor.

@@ -7,3 +7,4 @@
 - **0.10:** fotografía familiar incluida en `src/img` y enlazada desde la invitación.
 - **0.11:** la imagen familiar conserva su proporción completa en móvil y escritorio, sin recortar personajes.
 - **0.12:** se agregan tres fotos de Casa del Sol al carrusel, que conserva las imágenes verticales completas.
+- **0.16:** el formulario envía las confirmaciones a Google Apps Script y muestra el resultado del registro.
