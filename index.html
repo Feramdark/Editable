@@ -135,17 +135,17 @@
     </section>
 
     <!-- CAMBIO 0.10: la imagen familiar queda dentro del repositorio en src/img. -->
-    <section class="family-section" id="familia" aria-labelledby="family-title">
-      <div class="section-kicker"><span>03</span><span>Nuestra familia</span></div>
+    <section class="family-section" id="familia" aria-label="Nuestra familia">
+      <div class="section-kicker"><span>Nuestra familia</span></div>
    <!--   <h2 id="family-title">Cuatro patitas también forman parte de<em>nuestra familia.</em></h2>-->
       <figure class="family-art-frame">
         <img src="src/img/nuestra_familia.png" alt="Fernando y Sandra acompañados por sus dos gatos y dos perros" loading="lazy">
       </figure>
       <p>Cuatro patitas también forman parte de nuestra historia.</p>
-    <!--</section>-->
+    </section>
 
     <!-- CAMBIO 0.15: se actualiza el mensaje de la petición con el texto proporcionado. -->
-    <!--<section class="petition-section" id="peticion">-->
+    <section class="petition-section" id="peticion">
       
       <h2>Mesa de regalos</h2>
       <p class="petition-copy">Hemos tenido la fortuna de formar ya nuestro hogar.</p>
@@ -154,23 +154,47 @@
       <p class="petition-signature">Con cariño, F &amp; S</p>
     </section>
 
-    <!-- CAMBIO 0.6: pase de muestra con los campos adultos/mesa de la referencia; se señalan como editables. -->
-    <section class="pass-section">
+    <!-- CAMBIO 0.17: el pase muestra únicamente el mensaje general, sin datos de invitados. -->
+    <section class="pass-section" id="pase-personal" aria-labelledby="pass-title">
       <div class="pass-card">
         <div class="pass-flower pass-flower-left" aria-hidden="true">✿</div>
         <div class="pass-flower pass-flower-right" aria-hidden="true">✿</div>
         <p class="eyebrow">Pase personal</p>
-        <h2>Tu lugar en<br><em>nuestra celebración</em></h2>
-        <div class="pass-fields"><span>Adultos <b>Por asignar</b></span><span>Mesa <b>Por asignar</b></span></div>
-        <p class="pass-note">Los lugares se definirán al personalizar cada invitación.</p>
+        <h2 id="pass-title">Tu lugar en<br><em>nuestra celebración</em></h2>
+        <p class="pass-note">Queremos compartir este día tan especial con las personas que amamos. Los lugares han sido reservados especialmente para cada invitado.</p>
+        <p class="pass-note">Los boletos son únicos e intransferibles. Agradecemos su comprensión.</p>
+      </div>
+    </section>
+
+      <!-- CAMBIO 0.18: formulario privado de recepción y QR para invitados. -->
+    <section class="gallery-section" id="galeria-en-vivo" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">Captura el Amor</h2>
+      <div class="gallery-divider" aria-hidden="true">◇</div>
+        <p>Comparte tus fotos y videos de nuestra boda.</p>
+        <div class="qr-space">
+          <img src="src/img/qr-galeria.svg" alt="Código QR para abrir el formulario de fotos y videos" width="230" height="230">
+        </div>
+        <p>Escanea el código o abre el formulario. Necesitarás una cuenta de Google.</p>
+        <a class="button button-navy gallery-upload" href="https://docs.google.com/forms/d/e/1FAIpQLSeJxNHzGbTmfPo130htEWBew5wTtuLG9CmnvySSZkqHHg_2Dw/viewform" target="_blank" rel="noopener noreferrer">Subir fotos y videos <span aria-hidden="true">↗</span></a>
+    </section>
+
+      <!-- CAMBIO 0.19: vestimenta azul con flores de la invitación y colores reservados. -->
+    <section class="dress-section" id="vestimenta" aria-labelledby="dress-title">
+      <p class="eyebrow">Código de vestimenta</p>
+        <h2 id="dress-title" lang="en">Formal, but make it you</h2>
+      <div class="dress-copy">
+          <p>No hay reglas. Solo una sugerencia.</p>
+          <p>Si alguna vez has querido usar algo que te haga sentir increíble, este es el momento.</p>
+          <p>Texturas, brillo, carácter, personalidad.</p>
+          <p lang="en">Shine responsibly. Extra is celebrated here.</p>
+        <p class="dress-reserved">Colores reservados para la novia</p>
+          <p>Azul · Rosa pastel · Crema</p>
       </div>
     </section>
 
     <!-- CAMBIO 0.6: confirmación de asistencia adaptada a los campos de la invitación. -->
     <section class="rsvp-section" id="confirmar">
       <div class="rsvp-card">
-        <div class="section-kicker"><span>05</span><span>Tu respuesta</span></div>
-        <p class="eyebrow">Nos haría mucha ilusión</p>
         <h2>¿Nos acompañas?</h2>
         <p class="rsvp-intro">Confirma tu asistencia para que podamos preparar cada detalle.</p>
         <form id="rsvp-form" novalidate>
@@ -191,6 +215,8 @@
         </form>
         <!-- CAMBIO 0.16: la confirmación se envía a la hoja privada mediante Apps Script. -->
         <p class="demo-note"><span>●</span> Tu respuesta se enviará a los anfitriones.</p>
+        <!-- CAMBIO 0.17: fecha límite indicada para confirmar asistencia. -->
+        <p class="rsvp-deadline">Confirma a más tardar el 10 de enero.</p>
       </div>
     </section>
 

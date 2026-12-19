@@ -25,6 +25,8 @@ FECHA:20261214 - VERSION 0.14: se aplica el fondo crema transparente de la petic
 FECHA:20261214 - VERSION 0.15: se reemplazan los dos párrafos de la petición por el mensaje proporcionado sobre el hogar y el sobre. ARCHIVOS: `index.html`, `README.md`, `memory/memoria.md`.
 FECHA:20261218 - VERSION 0.16: se conecta el formulario de confirmación con la aplicación web de Google Apps Script; se envían nombre, asistencia y adultos y se informa del resultado recibido. ARCHIVOS: `index.html`, `js/app.js`, `README.md`, `memory/memoria.md`.
 
+FECHA:20261218 - VERSION 0.17: se deja el pase personal con texto genérico, se reserva espacio para el QR de la galería, se añade el código de vestimenta sin ilustración y se indica el 10 de enero como límite de confirmación. ARCHIVOS: `index.html`, `css/styles.css`, `README.md`, `memory/memoria.md`.
+
 ## Datos y decisiones de diseño
 
 - Los nombres, fecha, sede, horario y dirección se transcribieron de `GAMA/Tipografia.png` y `GAMA/invitacion_datos.jpeg`.
@@ -41,3 +43,7 @@ FECHA:20261218 - VERSION 0.16: se conecta el formulario de confirmación con la 
 - Confirmar cupos por invitación, número de mesa, fecha límite de RSVP y cualquier ajuste al mensaje.
 - Optimizar el peso de las fotografías para móvil.
 - Verificar el envío de una confirmación de prueba desde la página publicada y validar el cupo del pase en el servidor.
+
+FECHA:20261218 - VERSION 0.18: se conecta la galería al formulario de Google para fotos y videos, con QR local y enlace directo. El formulario guarda las cargas en una subcarpeta privada de imagenes_boda. ARCHIVOS: index.html, css/styles.css, src/img/qr-galeria.svg, README.md, memory/memoria.md.
+
+FECHA:20261218 - VERSION 0.19: se adapta vestimenta al fondo azul con las flores originales, se incorpora la frase del ejemplo y se actualizan los colores reservados a azul, rosa pastel y crema. ARCHIVOS: index.html, css/styles.css, README.md, memory/memoria.md.

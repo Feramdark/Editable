@@ -192,7 +192,29 @@ body::after { right: -80px; bottom: 8%; top: auto; transform: rotate(180deg); }
 .pass-flower-left { top: -13px; left: 20px; }.pass-flower-right { right: 20px; bottom: -23px; color: rgba(233,152,165,.3); }
 .pass-fields { position: relative; z-index: 1; display: flex; justify-content: center; gap: clamp(24px,8vw,85px); margin-top: 30px; color: var(--navy); font-size: 1.25rem; }
 .pass-fields span { display: flex; align-items: baseline; gap: 10px; }.pass-fields b { min-width: 110px; padding-bottom: 4px; border-bottom: 1px solid var(--gold); font-size: 1rem; font-weight: 400; }
-.pass-note { position: relative; z-index: 1; margin: 17px 0 0; color: var(--muted); font-size: .95rem; }
+.pass-note { position: relative; z-index: 1; max-width: 580px; margin: 20px auto 0; color: var(--ink-soft); font-size: 1.2rem; line-height: 1.65; }
+
+/* CAMBIO 0.17: galería y vestimenta conservan la gama crema, azul y dorado. */
+.gallery-section,.dress-section { padding: 90px 7vw; text-align: center; }
+.gallery-section h2,.dress-section h2 { margin: 0; color: var(--navy); font-family: var(--serif); font-size: clamp(2.5rem,5vw,4.4rem); font-weight: 400; }
+.gallery-section > p:not(.eyebrow),.dress-copy p { color: var(--ink-soft); font-size: 1.25rem; line-height: 1.6; }
+.gallery-divider { display: flex; width: min(220px,75%); align-items: center; gap: 12px; margin: 12px auto 22px; color: var(--gold); }
+.gallery-divider::before,.gallery-divider::after { flex: 1; height: 1px; background: var(--gold-pale); content: ""; }
+/* CAMBIO 0.18: QR legible con margen blanco y acceso directo al formulario. */
+.qr-space { width: min(230px,70vw); aspect-ratio: 1; margin: 28px auto 0; border: 1px solid var(--gold-pale); background: white; }
+.qr-space img { display: block; width: 100%; height: auto; }
+.gallery-upload { margin-top: 8px; }
+/* CAMBIO 0.19: fondo azul y flores originales en los bordes de vestimenta. */
+#invitation > .dress-section { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(145deg,#dceeff,#b9dcfa); }
+.dress-section::before,.dress-section::after { position: absolute; z-index: -1; width: clamp(140px,25vw,340px); aspect-ratio: 1; background: url("../assets/flores.png") center/contain no-repeat; content: ""; pointer-events: none; }
+.dress-section::before { top: -12%; left: -7%; }
+.dress-section::after { right: -7%; bottom: -12%; transform: rotate(180deg); }
+.dress-section h2 { max-width: 800px; margin-inline: auto; font-family: var(--script); }
+.dress-copy { max-width: 600px; margin: 22px auto 0; }
+.dress-copy p { margin: 8px 0; }
+.dress-copy .dress-reserved,.rsvp-deadline { margin-top: 25px; color: var(--leaf); font-size: 1rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.dress-copy .dress-reserved { color: var(--navy); }
+.rsvp-deadline { margin-bottom: 0; }
 
 /* CAMBIO 0.6: RSVP conserva el cupo de adultos y queda como prototipo local. */
 .rsvp-section { position: relative; display: grid; min-height: 735px; place-items: center; overflow: hidden; padding: 85px 7vw; }
@@ -219,12 +241,16 @@ body::after { right: -80px; bottom: 8%; top: auto; transform: rotate(180deg); }
 .lightbox-close { position: absolute; z-index: 1; top: 4px; right: 8px; width: 40px; height: 40px; border: 0; background: var(--navy); color: white; font-size: 1.7rem; cursor: pointer; }
 
 @media (max-width: 800px) {
+  .gallery-section,.dress-section { padding: 70px 7vw; }
   .site-header { height: 68px; padding-inline: 20px; }.site-header nav { gap: 17px; }.site-header nav a { font-size: .88rem; }.hero { min-height: unset; padding: 55px 7vw 75px; }.hero-layout { min-height: unset; grid-template-columns: 1fr; gap: 47px; }.hero-copy { padding: 12px 2% 0; }.hero-copy h1 { font-size: clamp(6rem,16vw,9rem); }.hero-photo-frame { width: min(590px,88%); }.hero-photo { height: clamp(340px,68vw,510px); }.hero-side-note { right: 12px; font-size: .7rem; }
   .section { width: 86vw; padding-block: 86px; }.information-section { grid-template-columns: 1fr; gap: 35px; }.information-section > .section-kicker { grid-column: auto; }.information-heading h2 { font-size: clamp(3.2rem,9vw,4.7rem); }.countdown-card { width: min(480px,100%); }.event-details { grid-template-columns: 1fr 1fr; margin-top: 42px; }.detail-card { padding: 26px 23px; }
   .proposal-section { min-height: unset; grid-template-columns: 1fr; gap: 54px; padding: 70px 9vw 90px; }.proposal-photo-wrap { width: min(470px,85%); }.ring-photo-frame .photo-open > img { height: min(108vw,540px); }.proposal-copy { max-width: 620px; margin: auto; }
   .petition-section { padding: 95px 8vw 80px; }.petition-copy { font-size: 1.22rem; }.pass-section { padding-bottom: 86px; }
 }
 @media (max-width: 520px) {
+  .dress-section::before,.dress-section::after { width: 110px; opacity: .6; }
+  .dress-section::before { top: -24px; left: -36px; }
+  .dress-section::after { right: -36px; bottom: -24px; }
   body { font-size: 19px; }body::before,body::after { width: 165px; height: 330px; opacity: .45; }body::before { left: -92px; }body::after { right: -92px; }.brand { font-size: 1.75rem; }.site-header { gap: 8px; }.site-header nav { gap: 10px; }.site-header nav a { font-size: .82rem; letter-spacing: 0; }.header-rsvp { font-size: .82rem; letter-spacing: 0; }
   .opening-flower { width: 54vw; }.opening-flower-left { top: -4%; left: -16%; }.opening-flower-right { right: -17%; bottom: -8%; }.envelope { height: 190px; }.cover-subtitle { font-size: 1.05rem; }.cover-open-hint { font-size: 1.05rem; }.hero { padding: 43px 7vw 65px; }.hero-copy h1 { font-size: clamp(5.2rem,20vw,7.5rem); }.hero-copy .hero-invite-subtitle { max-width: 300px; font-size: 1.05rem; }.hero-photo-frame { width: 84%; }.hero-photo { height: 340px; }.photo-caption { font-size: 1.5rem; }.hero-side-note { right: 8px; font-size: .64rem; }
   .section { width: 86vw; padding-block: 72px; }.section-kicker { margin-bottom: 26px; font-size: .78rem; }.information-heading h2 { font-size: 3.15rem; }.countdown { gap: 7px; }.countdown span { font-size: .78rem; }.event-details { grid-template-columns: 1fr; gap: 14px; margin-top: 32px; }.detail-card { min-height: unset; padding: 24px; }.venue-actions { align-items: flex-start; flex-direction: column; gap: 13px; }
