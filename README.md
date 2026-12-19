@@ -11,3 +11,8 @@
 - **0.14:** todas las secciones comparten el fondo crema transparente de la petición.
 - **0.15:** se actualiza el mensaje de la petición para solicitar una muestra de cariño con un sobre.
 - **0.16:** el formulario envía las confirmaciones a Google Apps Script y muestra el resultado del registro.
+- **0.17:** pase sin datos personales, espacio para galería, código de vestimenta y fecha límite de confirmación.
+
+- **0.18:** galería conectada al formulario de carga de Google y QR local con enlace directo. Los archivos se guardan en una carpeta privada de Drive.
+
+- **0.19:** vestimenta con fondo azul, flores originales, frase del ejemplo y colores reservados azul, rosa pastel y crema.
