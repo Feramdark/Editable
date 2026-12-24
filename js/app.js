@@ -70,8 +70,8 @@ document.querySelector("#calendar-button").addEventListener("click", () => {
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
-// CAMBIO 0.7: botón para copiar la dirección de Casa del Sol.
-document.querySelector("#copy-address").addEventListener("click", async (event) => {
+// CAMBIO 0.21: el botón de dirección es opcional en esta versión de la página.
+document.querySelector("#copy-address")?.addEventListener("click", async (event) => {
   const boton = event.currentTarget;
   try {
     await navigator.clipboard.writeText(boda.direccion);
@@ -120,46 +120,122 @@ salonDots.forEach((dot) => {
   dot.addEventListener("click", () => showSalonSlide(Number(dot.dataset.salonSlide)));
 });
 
-// CAMBIO 0.16: envío de confirmaciones a la aplicación web de Apps Script.
+// CAMBIO 0.21: el enlace identifica el pase y la respuesta queda vinculada a su ID.
 const urlConfirmaciones = "https://script.google.com/macros/s/AKfycbxIk7QXWETQnWj0n9ihNvLA7WsVPTDDnz9HYoUzuZwPmtEE5ntTp-Z-z4qbVbPd3ixqEw/exec";
+const formatoIdPase = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+const idPase = new URLSearchParams(window.location.search).get("p") || "";
+const formulario = document.querySelector("#rsvp-form");
+const camposRsvp = document.querySelector("#rsvp-fields");
 const asistencia = document.querySelector("#attendance");
+const adultos = document.querySelector("#adults");
 const cupoAdultos = document.querySelector("#guest-count-fields");
-asistencia.addEventListener("change", () => {
-  const confirma = asistencia.value === "yes";
-  cupoAdultos.hidden = !confirma;
-  document.querySelector("#adults").required = confirma;
-});
+const camposAcompanantes = document.querySelector("#companion-fields");
+const nombresAcompanantes = document.querySelector("#companion-names");
+const estadoPase = document.querySelector("#pass-status");
+const accesoRsvp = document.querySelector("#rsvp-access");
+const respuestaRsvp = document.querySelector("#form-feedback");
+const botonRsvp = formulario.querySelector('[type="submit"]');
+let paseActual = null;
+let respuestaEnviada = false;
 
-document.querySelector("#rsvp-form").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const formulario = event.currentTarget;
-  const respuesta = document.querySelector("#form-feedback");
-  if (!formulario.reportValidity()) return;
-  const nombre = document.querySelector("#guest-name").value.trim();
-  if (!nombre) return;
+// CAMBIO 0.21: los nombres se solicitan al confirmar cuando el pase lo indica.
+function actualizarCamposRsvp() {
   const confirma = asistencia.value === "yes";
-  const boton = formulario.querySelector('[type="submit"]');
+  const registrar = confirma && paseActual && paseActual.regla === "registrar";
+  cupoAdultos.hidden = !confirma;
+  adultos.required = confirma;
+  camposAcompanantes.hidden = !registrar;
+  nombresAcompanantes.disabled = !registrar;
+  nombresAcompanantes.required = Boolean(registrar && Number(adultos.value) > 1);
+}
+
+async function cargarPase() {
+  if (!formatoIdPase.test(idPase)) {
+    estadoPase.textContent = "Abre el enlace personal que recibiste para consultar tu pase.";
+    return;
+  }
+  estadoPase.textContent = "Consultando tu pase…";
+  accesoRsvp.textContent = "Consultando tu pase…";
+  try {
+    const consulta = new URLSearchParams({ p: idPase });
+    const resultado = await fetch(urlConfirmaciones + "?" + consulta.toString());
+    const datos = await resultado.json();
+    if (!resultado.ok || !datos.ok || !datos.pase) {
+      throw new Error(datos.code || "server_error");
+    }
+    paseActual = datos.pase;
+    document.querySelector("#pass-guest-name").textContent = paseActual.nombre;
+    document.querySelector("#pass-table").textContent = paseActual.mesa;
+    document.querySelector("#pass-fields").hidden = false;
+    estadoPase.hidden = true;
+    if (datos.confirmado) {
+      respuestaEnviada = true;
+      accesoRsvp.textContent = "Este pase ya tiene una respuesta registrada.";
+      return;
+    }
+    camposRsvp.disabled = false;
+    accesoRsvp.hidden = true;
+    actualizarCamposRsvp();
+  } catch (error) {
+    const mensaje = error.message === "invalid_pass"
+      ? "Este enlace de pase no es válido. Solicita tu enlace personal a los anfitriones."
+      : "No pudimos consultar tu pase. Intenta abrir el enlace de nuevo.";
+    estadoPase.textContent = mensaje;
+    accesoRsvp.textContent = mensaje;
+  }
+}
+
+asistencia.addEventListener("change", actualizarCamposRsvp);
+adultos.addEventListener("input", actualizarCamposRsvp);
+
+// CAMBIO 0.21: el servidor valida el ID y evita registrar respuestas repetidas.
+formulario.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!paseActual || respuestaEnviada || botonRsvp.disabled || !formulario.reportValidity()) return;
+  const nombre = document.querySelector("#guest-name").value.trim();
+  const confirma = asistencia.value === "yes";
+  const cantidad = confirma ? Number(adultos.value) : 0;
+  const nombres = nombresAcompanantes.value.split(/\r?\n/).map(n => n.trim()).filter(Boolean);
+  if (!nombre || (confirma && (!Number.isSafeInteger(cantidad) || cantidad < 1))) {
+    respuestaRsvp.textContent = "Revisa tu nombre y el número de adultos.";
+    return;
+  }
+  if (confirma && paseActual.regla === "registrar" &&
+      (nombres.length < cantidad - 1 || nombres.some(n => n.length > 100))) {
+    respuestaRsvp.textContent = "Escribe el nombre de cada acompañante, uno por línea.";
+    return;
+  }
   const datos = new URLSearchParams({
+    p: idPase,
     nombre,
     asistencia: confirma ? "si" : "no",
-    adultos: confirma ? document.querySelector("#adults").value : "0"
+    adultos: String(cantidad),
+    nombres: confirma && paseActual.regla === "registrar" ? nombres.join("\n") : ""
   });
-
-  boton.disabled = true;
-  respuesta.textContent = "Enviando confirmación…";
+  botonRsvp.disabled = true;
+  respuestaRsvp.textContent = "Enviando confirmación…";
   try {
     const resultado = await fetch(urlConfirmaciones, { method: "POST", body: datos });
-    const confirmacion = await resultado.json();
-    if (!resultado.ok || confirmacion.ok !== true) throw new Error("Confirmación rechazada");
-    respuesta.textContent = confirma
-      ? `¡Gracias, ${nombre}! Tu asistencia quedó registrada.`
-      : `Gracias por avisarnos, ${nombre}. Tu respuesta quedó registrada.`;
-    formulario.reset();
-    cupoAdultos.hidden = true;
-    document.querySelector("#adults").required = false;
-  } catch {
-    respuesta.textContent = "No pudimos verificar el registro. Consulta antes de volver a enviarlo para evitar duplicados.";
+    const registro = await resultado.json();
+    if (registro.code === "already_confirmed") {
+      respuestaEnviada = true;
+      camposRsvp.disabled = true;
+      respuestaRsvp.textContent = "Este pase ya tiene una respuesta registrada.";
+      return;
+    }
+    if (!resultado.ok || !registro.ok) throw new Error(registro.code || "server_error");
+    respuestaEnviada = true;
+    camposRsvp.disabled = true;
+    respuestaRsvp.textContent = confirma
+      ? "¡Gracias, " + nombre + "! Tu asistencia quedó registrada."
+      : "Gracias por avisarnos, " + nombre + ". Tu respuesta quedó registrada.";
+  } catch (error) {
+    respuestaRsvp.textContent = error.message === "invalid_companions"
+      ? "Revisa los nombres de acompañantes."
+      : "No pudimos verificar el registro. Vuelve a abrir el enlace para consultar su estado.";
   } finally {
-    boton.disabled = false;
+    if (!respuestaEnviada) botonRsvp.disabled = false;
   }
 });
+
+cargarPase();

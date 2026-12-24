@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fffaf6">
+  <!-- CAMBIO 0.21: protege el identificador del pase al abrir enlaces externos. -->
+  <meta name="referrer" content="no-referrer">
   <meta name="description" content="Fernando y Sandra celebran su boda civil. Acompáñanos en Celaya, Guanajuato.">
   <title>Fernando &amp; Sandra · Boda civil</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -153,13 +155,18 @@
       <p class="petition-signature">Con cariño, F &amp; S</p>
     </section>
 
-    <!-- CAMBIO 0.17: el pase muestra únicamente el mensaje general, sin datos de invitados. -->
+    <!-- CAMBIO 0.21: el nombre y la mesa se cargan desde el pase asignado. -->
     <section class="pass-section" id="pase-personal" aria-labelledby="pass-title">
       <div class="pass-card">
         <div class="pass-flower pass-flower-left" aria-hidden="true">✿</div>
         <div class="pass-flower pass-flower-right" aria-hidden="true">✿</div>
         <p class="eyebrow">Pase personal</p>
         <h2 id="pass-title">Tu lugar en<br><em>nuestra celebración</em></h2>
+        <div class="pass-fields" id="pass-fields" hidden>
+          <span>Invitado <b id="pass-guest-name"></b></span>
+          <span>Mesa <b id="pass-table"></b></span>
+        </div>
+        <p class="pass-note" id="pass-status" role="status">Abre el enlace de tu invitación para consultar tu pase.</p>
         <p class="pass-note">Queremos compartir este día tan especial con las personas que amamos. Los lugares han sido reservados especialmente para cada invitado.</p>
         <p class="pass-note">Los boletos son únicos e intransferibles. Agradecemos su comprensión.</p>
       </div>
@@ -191,13 +198,16 @@
       </div>
     </section>
 
-    <!-- CAMBIO 0.6: confirmación de asistencia adaptada a los campos de la invitación. -->
+    <!-- CAMBIO 0.21: cada pase admite una sola respuesta y define el registro de acompañantes. -->
     <section class="rsvp-section" id="confirmar">
       <div class="rsvp-card">
         <h2>¿Nos acompañas?</h2>
         <p class="rsvp-intro">Confirma tu asistencia para que podamos preparar cada detalle.</p>
+        <p class="form-hint" id="rsvp-access" role="status">Abre tu enlace personal para confirmar.</p>
         <form id="rsvp-form" novalidate>
-          <label for="guest-name">Tu nombre completo</label>
+          <fieldset id="rsvp-fields" disabled>
+          <legend class="visually-hidden">Confirmación de asistencia</legend>
+          <label for="guest-name">Nombre de quien confirma</label>
           <input id="guest-name" name="name" autocomplete="name" placeholder="Escribe tu nombre" maxlength="100" required>
           <label for="attendance">¿Podrás acompañarnos?</label>
           <select id="attendance" name="attendance" required>
@@ -206,10 +216,16 @@
             <option value="no">No podré asistir</option>
           </select>
           <div id="guest-count-fields" class="guest-count-fields" hidden>
-            <div><label for="adults">Adultos que asistirán</label><input id="adults" name="adults" type="number" min="1" max="10" value="1"></div>
+            <div><label for="adults">Adultos que asistirán</label><input id="adults" name="adults" type="number" min="1" step="1" value="1"></div>
           </div>
-          <p class="form-hint">El número de asistentes deberá coincidir con el pase recibido.</p>
+          <div class="companion-fields" id="companion-fields" hidden>
+            <label for="companion-names">Nombres de acompañantes</label>
+            <textarea id="companion-names" name="companions" rows="4" maxlength="10000"></textarea>
+            <p class="form-hint">Escribe un nombre por línea si asistirán acompañantes.</p>
+          </div>
+          <p class="form-hint">Cada pase puede enviar una sola respuesta.</p>
           <button class="button button-navy submit-button" type="submit">Enviar confirmación <span aria-hidden="true">↗</span></button>
+          </fieldset>
           <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
         </form>
         <!-- CAMBIO 0.16: la confirmación se envía a la hoja privada mediante Apps Script. -->

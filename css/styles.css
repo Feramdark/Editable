@@ -230,6 +230,15 @@ body::after { right: -80px; bottom: 8%; top: auto; transform: rotate(180deg); }
 #rsvp-form input:focus,#rsvp-form select:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(212,154,8,.13); }
 .guest-count-fields[hidden] { display: none; }
 .form-hint { margin: 2px 0 7px; color: var(--muted); font-size: .92rem; line-height: 1.55; }
+/* CAMBIO 0.21: se muestran los datos del pase y los acompañantes según la regla asignada. */
+.pass-fields[hidden], .companion-fields[hidden], #rsvp-access[hidden] { display: none; }
+.pass-fields { flex-wrap: wrap; }
+.pass-fields b { overflow-wrap: anywhere; }
+#rsvp-fields { display: grid; min-width: 0; gap: 10px; margin: 0; padding: 0; border: 0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#rsvp-form textarea { width: 100%; min-height: 90px; padding: 10px 13px; border: 1px solid #d9d4ce; background: #fffefa; color: var(--ink); font: inherit; resize: vertical; }
+#rsvp-form textarea:focus { border-color: var(--gold); outline: 2px solid rgba(212,154,8,.3); }
+#rsvp-fields:disabled { opacity: .65; }
 .submit-button { justify-self: start; min-width: 240px; }
 .form-feedback { min-height: 22px; margin: 0; color: #326c4e; font-size: 1rem; line-height: 1.5; }
 .demo-note { margin: 24px 0 0; color: var(--muted); font-size: .88rem; line-height: 1.6; }.demo-note span { color: var(--gold); }
