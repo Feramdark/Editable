@@ -21,18 +21,20 @@
 
 - **0.21:** pases personalizados con nombre y mesa, acompañantes según cada pase y una sola confirmación.
 
+- **0.22:** cupo total fijo por pase; pases `personal` o `registrar`, con validación de nombres en servidor.
+
 ## Pases personalizados
 
-La versión 0.21 consulta el pase por su ID y registra una sola respuesta. No hay un cupo máximo por pase. En la pestaña `Pases` completa las columnas B a D. En D escribe `libres` para acompañantes libres o `registrar` para solicitar sus nombres al confirmar. El script genera las columnas A y E. Conserva los ID existentes para mantener válidos los enlaces enviados.
+La versión 0.22 consulta el pase por su ID y registra una sola respuesta con el total autorizado configurado en la hoja. En `Pases`, usa A `ID` (lo crea el script), B `Nombre en el pase`, C `Mesa`, D `Regla`, E `Total asistentes` y F `Enlace` (lo crea el script). El total incluye al invitado principal. Usa `personal` con total 1; usa `registrar` con total de 2 o más. Para `registrar`, el invitado debe escribir exactamente total menos uno nombres de acompañantes. El nombre se toma del pase y no se puede editar en el formulario.
 
-La versión 2 de la aplicación web de Apps Script está activa. La URL pública de la invitación y los datos de cada pase quedan pendientes de configurar.
+La implementación activa de Apps Script debe actualizarse para devolver y validar `totalAsistentes` antes de que la página 0.22 pueda confirmar respuestas. Los IDs y enlaces existentes se conservan. Completa el nuevo total para cada pase antes de ejecutar `generarEnlaces`.
 
 ### Publicación y generación de enlaces
 
 1. Publica el contenido de esta carpeta en GitHub Pages y copia la URL HTTPS de la invitación.
 2. En el proyecto de Apps Script de confirmaciones, abre **Configuración del proyecto → Propiedades del script**. Crea `URL_INVITACION` con la URL publicada, sin parámetros ni fragmento.
-3. Completa nombre, mesa y regla en la pestaña `Pases`. En Apps Script ejecuta `generarEnlaces` desde el editor y autoriza el acceso a las hojas si Google lo solicita.
-4. Comparte el enlace de la columna E de cada pase. Ejecuta `generarEnlaces` nuevamente cuando agregues pases.
+3. Completa nombre, mesa, regla y total de asistentes en la pestaña `Pases`. En Apps Script ejecuta `generarEnlaces` desde el editor y autoriza el acceso a las hojas si Google lo solicita.
+4. Comparte el enlace de la columna F de cada pase. Ejecuta `generarEnlaces` nuevamente cuando agregues pases.
 5. Para actualizar el código web del script, abre **Implementar → Gestionar implementaciones**, edita la implementación existente y selecciona una nueva versión. Conserva su URL para que coincida con `js/app.js`.
 
 Las respuestas anteriores permanecen en la hoja de confirmaciones. Las nuevas incluyen el ID del pase en F y los acompañantes en G. El enlace permite consultar el pase a quien lo posea.
@@ -42,12 +44,12 @@ Las respuestas anteriores permanecen en la hoja de confirmaciones. Las nuevas in
 Este código se conserva para recuperar la integración. Al restaurarlo, sustituye los dos identificadores de ejemplo por los de tus hojas privadas.
 
 ```javascript
-// CAMBIO 0.21: consulta pases y registra una sola respuesta por identificador.
+// CAMBIO 0.22: consulta el cupo total del pase y registra una sola respuesta por identificador.
 const PASES_ID = "ID_HOJA_DE_PASES";
 const CONFIRMACIONES_ID = "ID_HOJA_DE_CONFIRMACIONES";
 const FORMATO_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
-// CAMBIO 0.21: la consulta devuelve únicamente los datos del pase solicitado.
+// CAMBIO 0.22: la consulta devuelve los datos autorizados del pase solicitado.
 function doGet(e) {
   try {
     const id = String((e && e.parameter && e.parameter.p) || "");
@@ -55,7 +57,12 @@ function doGet(e) {
     if (!pase) return responder({ ok: false, code: "invalid_pass" });
     return responder({
       ok: true,
-      pase: { nombre: pase.nombre, mesa: pase.mesa, regla: pase.regla },
+      pase: {
+        nombre: pase.nombre,
+        mesa: pase.mesa,
+        regla: pase.regla,
+        totalAsistentes: pase.totalAsistentes
+      },
       confirmado: yaConfirmado(id)
     });
   } catch (error) {
@@ -67,13 +74,13 @@ function doGet(e) {
 function doPost(e) {
   const datos = (e && e.parameter) || {};
   const id = String(datos.p || "");
-  const nombre = String(datos.nombre || "").trim();
   const asistencia = String(datos.asistencia || "");
   const adultos = asistencia === "si" ? Number(datos.adultos) : 0;
   const nombres = String(datos.nombres || "").trim();
-  if (!FORMATO_ID.test(id) || !nombre || nombre.length > 100 ||
+  if (!FORMATO_ID.test(id) ||
       !["si", "no"].includes(asistencia) ||
-      !Number.isSafeInteger(adultos) || (asistencia === "si" && adultos < 1) ||
+      !Number.isSafeInteger(adultos) ||
+      (asistencia === "si" && adultos < 1) || (asistencia === "no" && adultos !== 0) ||
       nombres.length > 10000) {
     return responder({ ok: false, code: "invalid_data" });
   }
@@ -84,12 +91,17 @@ function doPost(e) {
     const pase = buscarPase(id);
     if (!pase) return responder({ ok: false, code: "invalid_pass" });
     if (yaConfirmado(id)) return responder({ ok: false, code: "already_confirmed" });
+    const nombre = pase.nombre;
 
-    // CAMBIO 0.21: cada pase define si se solicitan nombres de acompañantes.
+    // CAMBIO 0.22: el servidor fija el total y exige el número exacto de nombres.
+    if (asistencia === "si" && adultos !== pase.totalAsistentes) {
+      return responder({ ok: false, code: "invalid_attendee_count" });
+    }
     const lista = pase.regla === "registrar" && asistencia === "si"
       ? nombres.split(/\r?\n/).map(n => n.trim()).filter(Boolean) : [];
-    if (lista.some(n => n.length > 100) ||
-        (pase.regla === "registrar" && asistencia === "si" && lista.length < adultos - 1)) {
+    const cantidadAcompanantes = asistencia === "si" && pase.regla === "registrar"
+      ? pase.totalAsistentes - 1 : 0;
+    if (lista.some(n => n.length > 100) || lista.length !== cantidadAcompanantes) {
       return responder({ ok: false, code: "invalid_companions" });
     }
     const hoja = SpreadsheetApp.openById(CONFIRMACIONES_ID).getSheetByName("Hoja 1");
@@ -107,7 +119,7 @@ function doPost(e) {
   }
 }
 
-// CAMBIO 0.21: se valida el identificador y se leen los datos desde la hoja privada.
+// CAMBIO 0.22: se valida el ID, la regla y el total fijo desde la hoja privada.
 function buscarPase(id) {
   if (!FORMATO_ID.test(id)) return null;
   const hoja = SpreadsheetApp.openById(PASES_ID).getSheetByName("Pases");
@@ -120,8 +132,12 @@ function buscarPase(id) {
   const nombre = fila[1].trim();
   const mesa = fila[2].trim();
   const regla = fila[3].trim().toLowerCase();
-  if (!nombre || !mesa || !["libres", "registrar"].includes(regla)) return null;
-  return { nombre, mesa, regla };
+  const totalAsistentes = Number(fila[4]);
+  if (!nombre || nombre.length > 100 || !mesa || !Number.isSafeInteger(totalAsistentes) || totalAsistentes < 1 ||
+      (regla === "personal" && totalAsistentes !== 1) ||
+      (regla === "registrar" && totalAsistentes < 2) ||
+      !["personal", "registrar"].includes(regla)) return null;
+  return { nombre, mesa, regla, totalAsistentes };
 }
 
 function yaConfirmado(id) {
@@ -131,7 +147,7 @@ function yaConfirmado(id) {
     .getDisplayValues().some(fila => fila[0].trim() === id);
 }
 
-// CAMBIO 0.21: esta función genera enlaces desde el editor con URL_INVITACION configurada.
+// CAMBIO 0.22: genera o conserva IDs y escribe enlaces en F tras validar el cupo fijo.
 function generarEnlaces() {
   const url = (PropertiesService.getScriptProperties().getProperty("URL_INVITACION") || "").trim();
   if (!/^https:\/\/[A-Za-z0-9.-]+(?::\d+)?(?:\/[^?#\s]*)?$/.test(url)) {
@@ -156,9 +172,13 @@ function generarEnlaces() {
       const nombre = fila[1].trim();
       const mesa = fila[2].trim();
       const regla = fila[3].trim().toLowerCase();
-      if (!nombre && !mesa && !regla && !fila[0].trim()) return ["", ""];
-      if (!nombre || !mesa || !["libres", "registrar"].includes(regla)) {
-        throw new Error("Completa nombre, mesa y regla en la fila " + (i + 2));
+      const totalAsistentes = Number(fila[4]);
+      if (!nombre && !mesa && !regla && !fila[0].trim() && !fila[4].trim()) return ["", ""];
+      if (!nombre || !mesa || !Number.isSafeInteger(totalAsistentes) || totalAsistentes < 1 ||
+          (regla === "personal" && totalAsistentes !== 1) ||
+          (regla === "registrar" && totalAsistentes < 2) ||
+          !["personal", "registrar"].includes(regla)) {
+        throw new Error("Revisa nombre, mesa, regla y total de asistentes en la fila " + (i + 2));
       }
       let id = fila[0].trim();
       if (!id) {
@@ -168,7 +188,7 @@ function generarEnlaces() {
       return [id, url + "?p=" + id];
     });
     hoja.getRange(2, 1, salidas.length, 1).setValues(salidas.map(fila => [fila[0]]));
-    hoja.getRange(2, 5, salidas.length, 1).setValues(salidas.map(fila => [fila[1]]));
+    hoja.getRange(2, 6, salidas.length, 1).setValues(salidas.map(fila => [fila[1]]));
     SpreadsheetApp.flush();
   } finally {
     if (bloqueo.hasLock()) bloqueo.releaseLock();

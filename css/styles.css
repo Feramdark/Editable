@@ -216,7 +216,7 @@ body::after { right: -80px; bottom: 8%; top: auto; transform: rotate(180deg); }
 .dress-copy .dress-reserved { color: var(--navy); }
 .rsvp-deadline { margin-bottom: 0; }
 
-/* CAMBIO 0.6: RSVP conserva el cupo de adultos y queda como prototipo local. */
+/* CAMBIO 0.22: RSVP muestra solo los nombres autorizados por el pase. */
 .rsvp-section { position: relative; display: grid; min-height: 735px; place-items: center; overflow: hidden; padding: 85px 7vw; }
 .rsvp-section::before,.rsvp-section::after { position: absolute; width: 420px; aspect-ratio: 1; border: 1px solid rgba(212,154,8,.37); border-radius: 50%; content: ""; }
 .rsvp-section::before { top: -220px; left: -100px; }.rsvp-section::after { right: -140px; bottom: -250px; border-color: rgba(23,55,127,.2); }
@@ -228,9 +228,8 @@ body::after { right: -80px; bottom: 8%; top: auto; transform: rotate(180deg); }
 #rsvp-form label { margin-top: 7px; font-size: 1rem; font-weight: 600; }
 #rsvp-form input,#rsvp-form select { width: 100%; min-height: 47px; padding: 0 13px; border: 1px solid #d9d4ce; border-radius: 1px; outline: none; background: #fffefa; color: var(--ink); font-size: 1.05rem; }
 #rsvp-form input:focus,#rsvp-form select:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(212,154,8,.13); }
-.guest-count-fields[hidden] { display: none; }
 .form-hint { margin: 2px 0 7px; color: var(--muted); font-size: .92rem; line-height: 1.55; }
-/* CAMBIO 0.21: se muestran los datos del pase y los acompañantes según la regla asignada. */
+/* CAMBIO 0.22: se muestran los acompañantes exactos permitidos por el pase. */
 .pass-fields[hidden], .companion-fields[hidden], #rsvp-access[hidden] { display: none; }
 .pass-fields { flex-wrap: wrap; }
 .pass-fields b { overflow-wrap: anywhere; }
