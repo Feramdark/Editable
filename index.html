@@ -198,7 +198,7 @@
       </div>
     </section>
 
-    <!-- CAMBIO 0.21: cada pase admite una sola respuesta y define el registro de acompañantes. -->
+    <!-- CAMBIO 0.22: cada pase fija el total autorizado y registra los acompañantes permitidos. -->
     <section class="rsvp-section" id="confirmar">
       <div class="rsvp-card">
         <h2>¿Nos acompañas?</h2>
@@ -207,21 +207,17 @@
         <form id="rsvp-form" novalidate>
           <fieldset id="rsvp-fields" disabled>
           <legend class="visually-hidden">Confirmación de asistencia</legend>
-          <label for="guest-name">Nombre de quien confirma</label>
-          <input id="guest-name" name="name" autocomplete="name" placeholder="Escribe tu nombre" maxlength="100" required>
           <label for="attendance">¿Podrás acompañarnos?</label>
           <select id="attendance" name="attendance" required>
             <option value="" selected disabled>Elige una respuesta</option>
             <option value="yes">Sí, ahí estaré</option>
             <option value="no">No podré asistir</option>
           </select>
-          <div id="guest-count-fields" class="guest-count-fields" hidden>
-            <div><label for="adults">Adultos que asistirán</label><input id="adults" name="adults" type="number" min="1" step="1" value="1"></div>
-          </div>
           <div class="companion-fields" id="companion-fields" hidden>
-            <label for="companion-names">Nombres de acompañantes</label>
+            <p class="form-hint" id="companion-instructions"></p>
+            <label for="companion-names">Nombres de acompañantes autorizados</label>
             <textarea id="companion-names" name="companions" rows="4" maxlength="10000"></textarea>
-            <p class="form-hint">Escribe un nombre por línea si asistirán acompañantes.</p>
+            <p class="form-hint">Escribe un nombre por línea.</p>
           </div>
           <p class="form-hint">Cada pase puede enviar una sola respuesta.</p>
           <button class="button button-navy submit-button" type="submit">Enviar confirmación <span aria-hidden="true">↗</span></button>

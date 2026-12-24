@@ -127,10 +127,9 @@ const idPase = new URLSearchParams(window.location.search).get("p") || "";
 const formulario = document.querySelector("#rsvp-form");
 const camposRsvp = document.querySelector("#rsvp-fields");
 const asistencia = document.querySelector("#attendance");
-const adultos = document.querySelector("#adults");
-const cupoAdultos = document.querySelector("#guest-count-fields");
 const camposAcompanantes = document.querySelector("#companion-fields");
 const nombresAcompanantes = document.querySelector("#companion-names");
+const instruccionesAcompanantes = document.querySelector("#companion-instructions");
 const estadoPase = document.querySelector("#pass-status");
 const accesoRsvp = document.querySelector("#rsvp-access");
 const respuestaRsvp = document.querySelector("#form-feedback");
@@ -138,15 +137,18 @@ const botonRsvp = formulario.querySelector('[type="submit"]');
 let paseActual = null;
 let respuestaEnviada = false;
 
-// CAMBIO 0.21: los nombres se solicitan al confirmar cuando el pase lo indica.
+// CAMBIO 0.22: el pase fija asistentes; el invitado no puede cambiar el total.
 function actualizarCamposRsvp() {
   const confirma = asistencia.value === "yes";
-  const registrar = confirma && paseActual && paseActual.regla === "registrar";
-  cupoAdultos.hidden = !confirma;
-  adultos.required = confirma;
+  const cantidadNombres = paseActual && paseActual.regla === "registrar"
+    ? Number(paseActual.totalAsistentes) - 1 : 0;
+  const registrar = confirma && cantidadNombres > 0;
   camposAcompanantes.hidden = !registrar;
   nombresAcompanantes.disabled = !registrar;
-  nombresAcompanantes.required = Boolean(registrar && Number(adultos.value) > 1);
+  nombresAcompanantes.required = registrar;
+  instruccionesAcompanantes.textContent = registrar
+    ? `Este pase incluye ${cantidadNombres} acompañante${cantidadNombres === 1 ? "" : "s"}. Escribe exactamente ${cantidadNombres} nombre${cantidadNombres === 1 ? "" : "s"}.`
+    : "";
 }
 
 async function cargarPase() {
@@ -164,6 +166,13 @@ async function cargarPase() {
       throw new Error(datos.code || "server_error");
     }
     paseActual = datos.pase;
+    if (!Number.isSafeInteger(Number(paseActual.totalAsistentes)) ||
+        Number(paseActual.totalAsistentes) < 1 ||
+        !["personal", "registrar"].includes(paseActual.regla) ||
+        (paseActual.regla === "personal" && Number(paseActual.totalAsistentes) !== 1) ||
+        (paseActual.regla === "registrar" && Number(paseActual.totalAsistentes) < 2)) {
+      throw new Error("invalid_pass");
+    }
     document.querySelector("#pass-guest-name").textContent = paseActual.nombre;
     document.querySelector("#pass-table").textContent = paseActual.mesa;
     document.querySelector("#pass-fields").hidden = false;
@@ -186,31 +195,29 @@ async function cargarPase() {
 }
 
 asistencia.addEventListener("change", actualizarCamposRsvp);
-adultos.addEventListener("input", actualizarCamposRsvp);
 
 // CAMBIO 0.21: el servidor valida el ID y evita registrar respuestas repetidas.
 formulario.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!paseActual || respuestaEnviada || botonRsvp.disabled || !formulario.reportValidity()) return;
-  const nombre = document.querySelector("#guest-name").value.trim();
+  const nombre = paseActual.nombre.trim();
   const confirma = asistencia.value === "yes";
-  const cantidad = confirma ? Number(adultos.value) : 0;
+  const cantidad = confirma ? Number(paseActual.totalAsistentes) : 0;
   const nombres = nombresAcompanantes.value.split(/\r?\n/).map(n => n.trim()).filter(Boolean);
   if (!nombre || (confirma && (!Number.isSafeInteger(cantidad) || cantidad < 1))) {
-    respuestaRsvp.textContent = "Revisa tu nombre y el número de adultos.";
+    respuestaRsvp.textContent = "No pudimos validar tu pase. Vuelve a abrir el enlace personal.";
     return;
   }
-  if (confirma && paseActual.regla === "registrar" &&
-      (nombres.length < cantidad - 1 || nombres.some(n => n.length > 100))) {
-    respuestaRsvp.textContent = "Escribe el nombre de cada acompañante, uno por línea.";
+  const cantidadAcompanantes = paseActual.regla === "registrar" ? cantidad - 1 : 0;
+  if (confirma && (nombres.length !== cantidadAcompanantes || nombres.some(n => n.length > 100))) {
+    respuestaRsvp.textContent = `Escribe exactamente ${cantidadAcompanantes} nombre${cantidadAcompanantes === 1 ? "" : "s"} de acompañantes, uno por línea.`;
     return;
   }
   const datos = new URLSearchParams({
     p: idPase,
-    nombre,
     asistencia: confirma ? "si" : "no",
     adultos: String(cantidad),
-    nombres: confirma && paseActual.regla === "registrar" ? nombres.join("\n") : ""
+    nombres: confirma && cantidadAcompanantes > 0 ? nombres.join("\n") : ""
   });
   botonRsvp.disabled = true;
   respuestaRsvp.textContent = "Enviando confirmación…";
