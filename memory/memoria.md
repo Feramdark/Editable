@@ -40,10 +40,14 @@ FECHA:20261218 - VERSION 0.17: se deja el pase personal con texto genérico, se 
 
 ## Pendiente para una versión publicable
 
-- Confirmar cupos por invitación, número de mesa, fecha límite de RSVP y cualquier ajuste al mensaje.
+- Completar nombres, mesas y reglas de acompañantes en la pestaña `Pases`.
 - Optimizar el peso de las fotografías para móvil.
-- Verificar el envío de una confirmación de prueba desde la página publicada y validar el cupo del pase en el servidor.
+- Verificar una confirmación y el rechazo de duplicados desde la página publicada.
 
 FECHA:20261218 - VERSION 0.18: se conecta la galería al formulario de Google para fotos y videos, con QR local y enlace directo. El formulario guarda las cargas en una subcarpeta privada de imagenes_boda. ARCHIVOS: index.html, css/styles.css, src/img/qr-galeria.svg, README.md, memory/memoria.md.
 
 FECHA:20261218 - VERSION 0.19: se adapta vestimenta al fondo azul con las flores originales, se incorpora la frase del ejemplo y se actualizan los colores reservados a azul, rosa pastel y crema. ARCHIVOS: index.html, css/styles.css, README.md, memory/memoria.md.
+
+FECHA:20261223 - VERSION 0.20: se agrega la pestaña Pases a la hoja de invitados con columnas para ID, nombre, mesa, lugares reservados, regla y nombres de acompañantes, y enlace. Se revisa el Apps Script de confirmaciones; la integración de enlaces queda pendiente. ARCHIVOS: README.md, memory/memoria.md. HOJA: Lista de invitados - Sandra y Fernando, Pases!A1:G1.
+
+FECHA:20261223 - VERSION 0.21: se personaliza el pase con nombre y mesa. Cada pase permite una respuesta sin límite de cupo; la regla permite solicitar nombres de acompañantes al invitado. Se actualizan las columnas de las hojas y se activa la versión 2 de Apps Script. Se corrige el control opcional de dirección para evitar una excepción en la página. Se verifica en navegador el rechazo de un ID inválido. Quedan pendientes la URL pública, la generación de enlaces y la prueba con un pase real. ARCHIVOS: index.html, css/styles.css, js/app.js, README.md, memory/memoria.md.
